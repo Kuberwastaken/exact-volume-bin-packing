@@ -1,0 +1,48 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>ScoreBridge.lean</title><style>body{font:14px/1.45 monospace;max-width:960px;margin:2em auto;padding:0 1em}pre{overflow:auto;border:1px solid #ccc;padding:1em}a{color:#00e}</style><p><a href="index.html">&larr; index</a> | <a href="ScoreBridge.lean">raw .lean</a></p><h3>ScoreBridge.lean</h3><pre>import TypeScore
+import TripleLift
+
+open Finset
+namespace TripleLift.Witness
+
+variable {α : Type*} {B : ℕ} (w : TripleLift.Witness α B)
+
+theorem score_lower (hp : ∀ i, 0 ≤ w.size i) (x : w.Target) :
+    10 * (TypeScore.role x : ℚ) - 1 ≤ w.score 10 x := by
+  rcases x with v | (v | ⟨(a | b), (_ | _)⟩)
+  · have := w.prefix_nonneg hp v
+    norm_num [TypeScore.role, score]
+    linarith
+  · have := w.prefix_le_one hp v
+    norm_num [TypeScore.role, score]
+    linarith
+  all_goals norm_num [TypeScore.role, score, baseSize] &lt;;&gt; try linarith [hp a]
+
+theorem clean_matching [Fintype α] [DecidableEq w.Target]
+    (hp : ∀ i, 0 ≤ w.size i) (d : ℕ) (P : Finset (Finset w.Target))
+    (hc : ∀ T ∈ P, T.card = 3)
+    (hd : (P : Set (Finset w.Target)).PairwiseDisjoint id)
+    (hs : ∀ T ∈ P, ∑ x ∈ T, (w.score 10 x : ℝ) ≤ 0)
+    (hn : Fintype.card w.Vertex ≤ P.card + d) :
+    ∃ G : Finset (Finset w.Target),
+      (∀ A ∈ G, ∀ C ∈ G, A ≠ C → Disjoint A C) ∧
+      (∀ T ∈ G, ∃ (u v : w.Vertex) (j : w.Job),
+        T = {Sum.inl u, Sum.inr (Sum.inl v), Sum.inr (Sum.inr j)}) ∧
+      (∀ T ∈ G, ∑ x ∈ T, w.score 10 x ≤ 0) ∧
+      Fintype.card w.Vertex ≤ G.card + 7*d := by
+  classical
+  have hs&#x27; (T) (hT : T ∈ P) : ∑ x ∈ T, w.score 10 x ≤ 0 := by exact_mod_cast hs T hT
+  obtain ⟨G, sub, hg, hb⟩ := TypeScore.extract TypeScore.role P (Fintype.card w.Vertex) d
+    w.card_target (TypeScore.role_total w.card_job.symm) TypeScore.role_le hc hd
+    (fun T hT =&gt; TypeScore.triple_role_nonpos (w.score_lower hp) (hc T hT) (hs&#x27; T hT)) hn
+  refine ⟨G, fun A hA C hC hne =&gt; hd (sub hA) (sub hC) hne, ?_, fun T hT =&gt; hs&#x27; T (sub hT), hb⟩
+  intro T hT
+  classical
+  obtain ⟨u,v,j,h⟩ := TypeScore.balanced (hc T (sub hT)) (hg T hT)
+  refine ⟨u,v,j,?_⟩
+  rw [h]
+  ext a
+  simp
+
+#print axioms clean_matching
+end TripleLift.Witness
+</pre>

@@ -1,0 +1,23 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>OAI/Computability/BinPacking/Packing/ConstructLocalState.lean</title><style>body{font:14px/1.45 monospace;max-width:960px;margin:2em auto;padding:0 1em}pre{overflow:auto;border:1px solid #ccc;padding:1em}a{color:#00e}</style><p><a href="../../../../index.html">&larr; index</a> | <a href="ConstructLocalState.lean">raw .lean</a></p><h3>OAI/Computability/BinPacking/Packing/ConstructLocalState.lean</h3><pre>import OAI.Computability.BinPacking.Inventory.LocalCompletionCoverage
+
+namespace OAI
+
+noncomputable section
+
+namespace BinPackingGap.InventoryData
+
+def constructedLocalState (G : GraphInput) {d : ℕ} (T : CompetingTrees d)
+    (hd : 0 &lt; d) (R k : ℕ) (v : G.Vertex) (selected : Bool) :
+    (ofCompetingTrees G T R k).LocalState v selected where
+  localEquiv := LocalResourceAllocation.localEquiv G T hd R k v selected
+  anchorEquiv := Classical.choose
+    (LocalCompletionCoverage.exists_anchorEquiv G T hd R k v selected)
+  completion_le_deadline := Classical.choose_spec
+    (LocalCompletionCoverage.exists_anchorEquiv G T hd R k v selected)
+
+end BinPackingGap.InventoryData
+
+end
+
+end OAI
+</pre>

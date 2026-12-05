@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>OAI/Computability/BinPacking/Trees/CompetingTrees.lean</title><style>body{font:14px/1.45 monospace;max-width:960px;margin:2em auto;padding:0 1em}pre{overflow:auto;border:1px solid #ccc;padding:1em}a{color:#00e}</style><p><a href="../../../../index.html">&larr; index</a> | <a href="CompetingTrees.lean">raw .lean</a></p><h3>OAI/Computability/BinPacking/Trees/CompetingTrees.lean</h3><pre>import OAI.Computability.BinPacking.Packing.PhaseIteration
+
+namespace OAI
+
+namespace BinPackingGap
+
+def competingTrees (d : ℕ) (hd : 0 &lt; d) : CompetingTrees d :=
+  CompetingTrees.ofAuxiliary d hd (buildAuxiliary (2 * d - 1))
+
+theorem exists_competingTrees (d : ℕ) (hd : 0 &lt; d) : Nonempty (CompetingTrees d) :=
+  ⟨competingTrees d hd⟩
+
+end BinPackingGap
+
+end OAI
+</pre>

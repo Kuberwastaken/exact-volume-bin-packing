@@ -1,0 +1,222 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>OAI/Computability/BinPacking/Packing/FiniteHall.lean</title><style>body{font:14px/1.45 monospace;max-width:960px;margin:2em auto;padding:0 1em}pre{overflow:auto;border:1px solid #ccc;padding:1em}a{color:#00e}</style><p><a href="../../../../index.html">&larr; index</a> | <a href="FiniteHall.lean">raw .lean</a></p><h3>OAI/Computability/BinPacking/Packing/FiniteHall.lean</h3><pre>/-
+This file has been adapted from an external source.
+The source copyright header and license information are preserved below.
+-/
+
+/-
+Copyright (c) 2021 Alena Gusakov, Bhavik Mehta, Kyle Miller. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Alena Gusakov, Bhavik Mehta, Kyle Miller
+
+This file is adapted from Mathlib.Combinatorics.Hall.Finite.
+Source: https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Combinatorics/Hall/Finite.lean
+
+This code has been modified.
+-/
+
+import Mathlib.Data.Fintype.Basic
+import Mathlib.Data.Fintype.Powerset
+import Mathlib.Data.Set.Finite.Basic
+
+namespace OAI
+
+open Finset
+
+namespace BinPackingGap.FiniteHall
+
+universe u v
+
+namespace HallMarriageTheorem
+
+variable {ι : Type u} {α : Type v} [DecidableEq α] {t : ι → Finset α}
+
+section Fintype
+
+variable [Fintype ι]
+
+theorem hall_cond_of_erase {x : ι} (a : α)
+    (ha : ∀ s : Finset ι, s.Nonempty → s ≠ univ → #s &lt; #(s.biUnion t))
+    (s&#x27; : Finset { x&#x27; : ι | x&#x27; ≠ x }) : #s&#x27; ≤ #(s&#x27;.biUnion fun x&#x27; =&gt; (t x&#x27;).erase a) := by
+  have := Classical.decEq ι
+  specialize ha (s&#x27;.image fun z =&gt; z.1)
+  rw [image_nonempty, Finset.card_image_of_injective s&#x27; Subtype.coe_injective] at ha
+  by_cases! he : s&#x27;.Nonempty
+  · have ha&#x27; : #s&#x27; &lt; #(s&#x27;.biUnion fun x =&gt; t x) := by
+      convert! ha he fun h =&gt; by simpa [← h] using mem_univ x using 2
+      ext x
+      simp only [mem_image, mem_biUnion, SetCoe.exists, exists_and_right,
+        exists_eq_right]
+    rw [← erase_biUnion]
+    by_cases hb : a ∈ s&#x27;.biUnion fun x =&gt; t x
+    · rw [card_erase_of_mem hb]
+      exact Nat.le_sub_one_of_lt ha&#x27;
+    · rw [erase_eq_of_notMem hb]
+      exact Nat.le_of_lt ha&#x27;
+  · subst s&#x27;
+    simp
+
+theorem hall_hard_inductive_step_A {n : ℕ} (hn : Fintype.card ι = n + 1)
+    (ht : ∀ s : Finset ι, #s ≤ #(s.biUnion t))
+    (ih :
+      ∀ {ι&#x27; : Type u} [Fintype ι&#x27;] (t&#x27; : ι&#x27; → Finset α),
+        Fintype.card ι&#x27; ≤ n →
+          (∀ s&#x27; : Finset ι&#x27;, #s&#x27; ≤ #(s&#x27;.biUnion t&#x27;)) →
+            ∃ f : ι&#x27; → α, Function.Injective f ∧ ∀ x, f x ∈ t&#x27; x)
+    (ha : ∀ s : Finset ι, s.Nonempty → s ≠ univ → #s &lt; #(s.biUnion t)) :
+    ∃ f : ι → α, Function.Injective f ∧ ∀ x, f x ∈ t x := by
+  have : Nonempty ι := Fintype.card_pos_iff.mp (hn.symm ▸ Nat.succ_pos _)
+  have := Classical.decEq ι
+
+  let x := Classical.arbitrary ι
+  have tx_ne : (t x).Nonempty := by
+    rw [← Finset.card_pos]
+    calc
+      0 &lt; 1 := Nat.one_pos
+      _ ≤ #(.biUnion {x} t) := ht {x}
+      _ = (t x).card := by rw [Finset.singleton_biUnion]
+  choose y hy using tx_ne
+
+  let ι&#x27; := { x&#x27; : ι | x&#x27; ≠ x }
+  let t&#x27; : ι&#x27; → Finset α := fun x&#x27; =&gt; (t x&#x27;).erase y
+  have card_ι&#x27; : Fintype.card ι&#x27; = n :=
+    calc
+      Fintype.card ι&#x27; = Fintype.card ι - 1 := Set.card_ne_eq _
+      _ = n := by rw [hn, Nat.add_succ_sub_one, add_zero]
+  rcases ih t&#x27; card_ι&#x27;.le (hall_cond_of_erase y ha) with ⟨f&#x27;, hfinj, hfr⟩
+
+  refine ⟨fun z =&gt; if h : z = x then y else f&#x27; ⟨z, h⟩, ?_, ?_⟩
+  · rintro z₁ z₂
+    have key : ∀ {x}, y ≠ f&#x27; x := by
+      intro x h
+      simpa [t&#x27;, ← h] using hfr x
+    by_cases h₁ : z₁ = x &lt;;&gt; by_cases h₂ : z₂ = x &lt;;&gt;
+      simp [h₁, h₂, hfinj.eq_iff, key, key.symm]
+  · intro z
+    simp only
+    split_ifs with hz
+    · rwa [hz]
+    · specialize hfr ⟨z, hz⟩
+      rw [mem_erase] at hfr
+      exact hfr.2
+
+theorem hall_cond_of_restrict {ι : Type u} {t : ι → Finset α} {s : Finset ι}
+    (ht : ∀ s : Finset ι, #s ≤ #(s.biUnion t)) (s&#x27; : Finset (s : Set ι)) :
+    #s&#x27; ≤ #(s&#x27;.biUnion fun a&#x27; =&gt; t a&#x27;) := by
+  classical
+    rw [← card_image_of_injective s&#x27; Subtype.coe_injective]
+    convert! ht (s&#x27;.image fun z =&gt; z.1) using 1
+    apply congr_arg
+    ext y
+    simp
+
+theorem hall_cond_of_compl {ι : Type u} {t : ι → Finset α} {s : Finset ι}
+    (hus : #s = #(s.biUnion t)) (ht : ∀ s : Finset ι, #s ≤ #(s.biUnion t))
+    (s&#x27; : Finset (sᶜ : Set ι)) : #s&#x27; ≤ #(s&#x27;.biUnion fun x&#x27; =&gt; t x&#x27; \ s.biUnion t) := by
+  have := Classical.decEq ι
+  have disj : Disjoint s (s&#x27;.image fun z =&gt; z.1) := by
+    simp only [disjoint_left, not_exists, mem_image, SetCoe.exists, exists_and_right,
+      exists_eq_right]
+    intro x hx hc _
+    exact absurd hx hc
+  have : #s&#x27; = #(s ∪ s&#x27;.image fun z =&gt; z.1) - #s := by
+    simp [disj, card_image_of_injective _ Subtype.coe_injective, Nat.add_sub_cancel_left]
+  rw [this, hus]
+  refine (Nat.sub_le_sub_right (ht _) _).trans ?_
+  rw [← card_sdiff_of_subset]
+  · gcongr
+    intro t
+    simp only [mem_biUnion, mem_sdiff, not_exists, mem_image, and_imp, mem_union,
+      exists_imp]
+    rintro x (hx | ⟨x&#x27;, hx&#x27;, rfl⟩) rat hs
+    · exact False.elim &lt;| (hs x) &lt;| And.intro hx rat
+    · use x&#x27;, hx&#x27;, rat, hs
+  · apply biUnion_subset_biUnion_of_subset_left
+    apply subset_union_left
+
+theorem hall_hard_inductive_step_B {n : ℕ} (hn : Fintype.card ι = n + 1)
+    (ht : ∀ s : Finset ι, #s ≤ #(s.biUnion t))
+    (ih :
+      ∀ {ι&#x27; : Type u} [Fintype ι&#x27;] (t&#x27; : ι&#x27; → Finset α),
+        Fintype.card ι&#x27; ≤ n →
+          (∀ s&#x27; : Finset ι&#x27;, #s&#x27; ≤ #(s&#x27;.biUnion t&#x27;)) →
+            ∃ f : ι&#x27; → α, Function.Injective f ∧ ∀ x, f x ∈ t&#x27; x)
+    (s : Finset ι) (hs : s.Nonempty) (hns : s ≠ univ) (hus : #s = #(s.biUnion t)) :
+    ∃ f : ι → α, Function.Injective f ∧ ∀ x, f x ∈ t x := by
+  have := Classical.decEq ι
+
+  rw [Nat.add_one] at hn
+  have card_ι&#x27;_le : Fintype.card s ≤ n := by
+    apply Nat.le_of_lt_succ
+    calc
+      Fintype.card s = #s := Fintype.card_coe _
+      _ &lt; Fintype.card ι := (card_lt_iff_ne_univ _).mpr hns
+      _ = n.succ := hn
+  let t&#x27; : s → Finset α := fun x&#x27; =&gt; t x&#x27;
+  rcases ih t&#x27; card_ι&#x27;_le (hall_cond_of_restrict ht) with ⟨f&#x27;, hf&#x27;, hsf&#x27;⟩
+
+  set ι&#x27;&#x27; := (s : Set ι)ᶜ
+  let t&#x27;&#x27; : ι&#x27;&#x27; → Finset α := fun a&#x27;&#x27; =&gt; t a&#x27;&#x27; \ s.biUnion t
+  have card_ι&#x27;&#x27;_le : Fintype.card ι&#x27;&#x27; ≤ n := by
+    simp_rw [ι&#x27;&#x27;, ← Nat.lt_succ_iff, ← hn, ← Finset.coe_compl, coe_sort_coe]
+    rwa [Fintype.card_coe, card_compl_lt_iff_nonempty]
+  rcases ih t&#x27;&#x27; card_ι&#x27;&#x27;_le (hall_cond_of_compl hus ht) with ⟨f&#x27;&#x27;, hf&#x27;&#x27;, hsf&#x27;&#x27;⟩
+
+  have f&#x27;&#x27;_notMem_biUnion : ∀ (x&#x27;&#x27;) (hx&#x27;&#x27; : x&#x27;&#x27; ∉ s), f&#x27;&#x27; ⟨x&#x27;&#x27;, hx&#x27;&#x27;⟩ ∉ s.biUnion t := by
+    intro x&#x27;&#x27; hx&#x27;&#x27;
+    have h := hsf&#x27;&#x27; ⟨x&#x27;&#x27;, hx&#x27;&#x27;⟩
+    rw [mem_sdiff] at h
+    exact h.2
+  have im_disj :
+      ∀ (x&#x27; x&#x27;&#x27; : ι) (hx&#x27; : x&#x27; ∈ s) (hx&#x27;&#x27; : x&#x27;&#x27; ∉ s), f&#x27; ⟨x&#x27;, hx&#x27;⟩ ≠ f&#x27;&#x27; ⟨x&#x27;&#x27;, hx&#x27;&#x27;⟩ := by
+    grind
+  refine ⟨fun x =&gt; if h : x ∈ s then f&#x27; ⟨x, h⟩ else f&#x27;&#x27; ⟨x, h⟩, ?_, ?_⟩
+  · refine hf&#x27;.dite _ hf&#x27;&#x27; (@fun x x&#x27; =&gt; im_disj x x&#x27; _ _)
+  · intro x
+    simp only
+    split_ifs with h
+    · exact hsf&#x27; ⟨x, h⟩
+    · exact sdiff_subset (hsf&#x27;&#x27; ⟨x, h⟩)
+
+end Fintype
+
+variable [Finite ι]
+
+theorem hall_hard_inductive (ht : ∀ s : Finset ι, #s ≤ #(s.biUnion t)) :
+    ∃ f : ι → α, Function.Injective f ∧ ∀ x, f x ∈ t x := by
+  cases nonempty_fintype ι
+  generalize hn : Fintype.card ι = m
+  induction m using Nat.strongRecOn generalizing ι with | ind n ih =&gt; _
+  rcases n with (_ | n)
+  · rw [Fintype.card_eq_zero_iff] at hn
+    exact ⟨isEmptyElim, isEmptyElim, isEmptyElim⟩
+  · have ih&#x27; : ∀ (ι&#x27; : Type u) [Fintype ι&#x27;] (t&#x27; : ι&#x27; → Finset α), Fintype.card ι&#x27; ≤ n →
+        (∀ s&#x27; : Finset ι&#x27;, #s&#x27; ≤ #(s&#x27;.biUnion t&#x27;)) →
+        ∃ f : ι&#x27; → α, Function.Injective f ∧ ∀ x, f x ∈ t&#x27; x := by
+      intro ι&#x27; _ _ hι&#x27; ht&#x27;
+      exact ih _ (Nat.lt_succ_of_le hι&#x27;) ht&#x27; _ rfl
+    by_cases! h : ∀ s : Finset ι, s.Nonempty → s ≠ univ → #s &lt; #(s.biUnion t)
+    · refine hall_hard_inductive_step_A hn ht (@fun ι&#x27; =&gt; ih&#x27; ι&#x27;) h
+    · rcases h with ⟨s, sne, snu, sle⟩
+      exact hall_hard_inductive_step_B hn ht (@fun ι&#x27; =&gt; ih&#x27; ι&#x27;)
+        s sne snu (Nat.le_antisymm (ht _) sle)
+
+end HallMarriageTheorem
+
+theorem all_card_le_biUnion_card_iff_existsInjective {ι α : Type*} [Finite ι]
+    [DecidableEq α] (t : ι → Finset α) :
+    (∀ s : Finset ι, #s ≤ #(s.biUnion t)) ↔
+      ∃ f : ι → α, Function.Injective f ∧ ∀ x, f x ∈ t x := by
+  constructor
+  · exact HallMarriageTheorem.hall_hard_inductive
+  · rintro ⟨f, hf₁, hf₂⟩ s
+    rw [← card_image_of_injective s hf₁]
+    apply card_le_card
+    intro
+    rw [mem_image, mem_biUnion]
+    rintro ⟨x, hx, rfl⟩
+    exact ⟨x, hx, hf₂ x⟩
+
+end BinPackingGap.FiniteHall
+
+end OAI
+</pre>
