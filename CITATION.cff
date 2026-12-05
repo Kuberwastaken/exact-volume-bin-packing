@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Unbounded additive gaps in exact-volume three-item bin packing (Lean 4)"
+type: software
+version: 1.0.0
+date-released: 2026-12-05
+license: Apache-2.0
+repository-code: "https://github.com/Kuberwastaken/exact-volume-bin-packing"
+url: "https://kuber.studio/exact-volume-bin-packing/"
+abstract: >-
+  A Lean 4 formalisation disproving Conjecture 9.1 of Yuan, Teng and Sun.
+  For every integer c >= 0 there is a labelled instance of 3m items with
+  sizes in (1/4, 1/2), total size exactly m, and configuration-LP optimum
+  exactly m, for which no integral packing into m+c unit bins exists. This
+  is a formal existence result. No priority claim, peer review, small
+  numerical witness, new asymptotic gap rate or algorithm speedup is
+  asserted. The proof builds on five-item gap material and Lean files
+  vendored from OpenAI's openai/math repository (directory OAI/, Apache-2.0)
+  and on the load-state approach of Ilan Doron-Arad. The proof has not been
+  peer reviewed.
+keywords:
+  - bin packing
+  - configuration LP
+  - integrality gap
+  - Lean 4
+  - formal verification
+authors:
+  - given-names: Kuber
+    family-names: Mehta
+    alias: Kuberwastaken
+references:
+  - type: software
+    title: "openai/math (Lean files vendored under OAI/, commit 231fff3)"
+    authors:
+      - name: OpenAI
+    repository-code: "https://github.com/openai/math"
+    license: Apache-2.0
+  - type: article
+    title: "Additive Rounding for LP-Tight Three-Item Bin Packing"
+    authors:
+      - given-names: Ruixue
+        family-names: Yuan
+      - given-names: Da
+        family-names: Teng
+      - given-names: Zhenyu
+        family-names: Sun
+    url: "https://hexagonmath.org/pdf/2610.00395v1"
+    notes: "Source of Conjecture 9.1. Cited via the mirror URL; arXiv identifier not verified."
+  - type: article
+    title: "Additive Omega(log* OPT) Gap for Bin Packing with Three Items per Bin"
+    authors:
+      - given-names: Ilan
+        family-names: Doron-Arad
+    url: "https://arxiv.org/abs/2611.09447"
