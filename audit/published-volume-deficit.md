@@ -1,0 +1,19 @@
+# Volume of the published five-item source and Doron-Arad's target
+
+The K4 family used by Doron-Arad in Section 4.2 has total volume strictly below its configuration-LP objective, both before and after his three-item reduction. This holds for every choice of the companion trees satisfying the published geometric hypotheses, including Doron-Arad's growth-controlled choice.
+
+Read [OpenAI, Additive hardness and unbounded configuration gaps in bin packing](https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Additive-hardness-and-unbounded-configuration-gaps-in-bin-packing-September-24-2026), September 24, 2026, in particular Section 3.1 (parameters and interval geometry) and the source `build/source/instance.tex` Sections 3.2 and 3.3 (inventory and scalar encoding). Use the notation of that source. Write H for the total number of leaves of its two trees, n and m for the vertex and edge counts of the input graph, R for the common incidence repetition count, d for the row multiplicity, λ_l for the cell widths, p_l for the combined depth quotas, and Δ=λ_L/10. All formulas below concern physical copies.
+
+Let T_v be the sum of all tree-row baselines at vertex v, including padding, and I_v its incidence positions; |I_v|=R deg(v). The sum of the row coordinates at v is T_v + 2d Σ_{r∈I_v} b_r − d |I_v| Δ. The Z-anchor coordinates sum to −T_v − d Σ_{r∈I_v} b_r + d H λ_L + d |I_v| Δ because each designated deadline moves left by its test width. The key coordinates sum to −d Σ_{r∈I_v} (b_r+β_{e(r)}). Thus the total for these two labelled roles is n d H λ_L − 2dR Σ_e β_e, counting two ends per edge.
+
+The global auxiliaries of the two ± subclasses contribute −dk−d(n−k)=−dn. The permits and nonpermits contribute dR Σ_e (2β_e+Δ). The local auxiliaries contribute −n Σ_l p_l λ_l, and all flags have coordinate zero. Combining the terms gives the exact identity
+$$
+W:=\sum_i w(i)=nd(H\lambda_L-1)+dmR\Delta-n\sum_{l=1}^{L}p_l\lambda_l.
+$$
+Each tree's leaf cells are disjoint and contained in the first tenth of its root cell, so H λ_L≤1/5. Since Δ<g=1/[16(R+1)^m] and (R+1)^m≥mR, we have mRΔ<1/16. The remaining quota term is nonpositive. For n=4 this gives W<−(251/80)d.
+
+The full physical inventory has zero totals of the primary and secondary scores by the scalar-encoding lemma. Equation (item-size) therefore gives source volume B+νW with ν=1/(10^9 P_0 3^n)>0. In particular its deficit exceeds (251/80)νd. This also forces positive slack in some column of every exact-coverage fractional decomposition of mass B, including the published uniform product witness, since its weighted sum of bin loads is the physical volume.
+
+[Doron-Arad, arXiv:2611.09447v1, 6 November 2026](https://arxiv.org/html/2611.09447v1) uses this precise K4 source in Section 4.2, via Proposition 3.1 and Lemma 2.2. In Lemma 2.1, all state load scores in (2.3) cancel in pairs, each source size occurs once as a load score, fillers have load score zero, and (2.4) contributes exactly −B in endpoint scores. Claim 2.1 supplies both the total type score zero and the item count 3M. Equation (2.5) then gives output volume M+(λν/4)W, where Doron-Arad's λ is positive. Hence that target's deficit exceeds 251λνd/320. Changing states or their number does not remove this deficit, because the two copies of every state continue to cancel.
+
+The checked arXiv record lists v1. A December 5, 2026 search for the title and identifier together with exact, volume, zero-sum triples, and perfect fractional matching found the STOC submission summary and paper metadata, with no subsequent construction imposing total volume equal to the configuration-LP objective in the three-item setting. The formula above establishes the distinction for the published K4 specialization independent of that search.

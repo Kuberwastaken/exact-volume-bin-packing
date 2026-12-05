@@ -1,0 +1,115 @@
+✔ [3107/3159] Built OAI.Computability.BinPacking.Packing.FiniteHall (7.1s)
+✔ [3108/3159] Built OAI.Computability.BinPacking.Inventory.LabelConservation (7.1s)
+✔ [3110/3164] Built OAI.Computability.BinPacking.Trees.CompletionGeometry (7.7s)
+✔ [3111/3164] Built OAI.Computability.BinPacking.Packing.PrimaryLoss (8.4s)
+✔ [3112/3164] Built OAI.Computability.BinPacking.Packing.K4Graph (10s)
+✔ [3113/3164] Built OAI.Computability.BinPacking.Packing.CoordinateOrder (7.3s)
+✔ [3114/3164] Built PackingStatement (32s)
+✔ [3115/3164] Built OAI.Computability.BinPacking.Model (33s)
+⚠ [3116/3164] Built TypeScore (34s)
+warning: TypeScore.lean:31:39: Unused tactic linter: `tauto` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: TypeScore.lean:31:39: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: TypeScore.lean:31:26: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: TypeScore.lean:32:26: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: TypeScore.lean:32:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: TypeScore.lean:33:26: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: TypeScore.lean:33:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: TypeScore.lean:34:26: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: TypeScore.lean:34:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: TypeScore.lean:35:26: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: TypeScore.lean:35:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: TypeScore.lean:36:26: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: TypeScore.lean:36:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: TypeScore.lean:97:0: 'TypeScore.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3117/3164] Built VolumePad (37s)
+info: VolumePad.lean:321:0: 'VolumePad.flat_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: VolumePad.lean:322:0: 'VolumePad.flat_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: VolumePad.lean:323:0: 'VolumePad.sizes_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: VolumePad.lean:324:0: 'VolumePad.sizes_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: VolumePad.lean:325:0: 'VolumePad.ballast_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: VolumePad.lean:326:0: 'VolumePad.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: VolumePad.lean:327:0: 'VolumePad.stripPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3118/3164] Built OAI.Computability.BinPacking.Trees.KeyGeometry (23s)
+ℹ [3119/3164] Built FractionalMatching (32s)
+info: FractionalMatching.lean:70:0: 'FractionalMatching.half_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3120/3164] Built TripleLift (32s)
+info: TripleLift.lean:325:0: 'TripleLift.Witness.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3121/3164] Built PathDecode (31s)
+info: PathDecode.lean:187:0: 'PathDecode.pack_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3122/3164] Built OAI.Computability.BinPacking.Packing.FractionWidth (7.0s)
+ℹ [3123/3164] Built ScoreBridge (3.2s)
+info: ScoreBridge.lean:46:0: 'TripleLift.Witness.clean_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3124/3164] Built FractionalLift (3.2s)
+info: FractionalLift.lean:36:0: 'TripleLift.Witness.fractional' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3125/3164] Built ReadMatching (4.0s)
+info: ReadMatching.lean:241:0: 'ReadMatching.pack_of_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3126/3164] Built OAI.Computability.BinPacking.Configurations.ConfigurationLP (3.9s)
+✔ [3127/3164] Built OAI.Computability.BinPacking.Inventory.PhysicalPoolLift (5.4s)
+✔ [3128/3164] Built OAI.Computability.BinPacking.Packing.PackingScalar (16s)
+✔ [3129/3164] Built OAI.Computability.BinPacking.Machines.IntegerPackingArithmetic (3.5s)
+✔ [3130/3164] Built OAI.Computability.BinPacking.Inventory.CurrentMatches (5.2s)
+✔ [3131/3164] Built OAI.Computability.BinPacking.Trees.IntegerTreeGeometry (4.5s)
+✔ [3132/3164] Built OAI.Computability.BinPacking.Trees.TreeAttachment (2.9s)
+✔ [3133/3164] Built OAI.Computability.BinPacking.Trees.TreePruning (3.2s)
+✔ [3134/3164] Built OAI.Computability.BinPacking.Trees.TreeColorCounts (10s)
+✔ [3135/3164] Built OAI.Computability.BinPacking.Trees.TreeAvoidance (3.8s)
+✔ [3136/3164] Built OAI.Computability.BinPacking.Inventory.InventoryScores (19s)
+✔ [3137/3164] Built OAI.Computability.BinPacking.Packing.PhaseIteration (2.0s)
+✔ [3138/3164] Built OAI.Computability.BinPacking.Trees.InventoryFromTrees (10s)
+✔ [3139/3164] Built OAI.Computability.BinPacking.Trees.TestGeometry (10s)
+✔ [3140/3164] Built OAI.Computability.BinPacking.Packing.GoodAnchorBound (10s)
+✔ [3141/3164] Built OAI.Computability.BinPacking.Packing.LocalJobCounts (10s)
+✔ [3142/3164] Built OAI.Computability.BinPacking.Trees.CompetingTrees (11s)
+✔ [3143/3164] Built OAI.Computability.BinPacking.Packing.PackingSelections (12s)
+✔ [3144/3164] Built OAI.Computability.BinPacking.Packing.PackingCoordinates (4.5s)
+✔ [3145/3164] Built OAI.Computability.BinPacking.Inventory.PackingExclusions (7.8s)
+✔ [3146/3164] Built OAI.Computability.BinPacking.Trees.InventoryRowGeometry (7.8s)
+✔ [3147/3164] Built OAI.Computability.BinPacking.Inventory.InventoryPrefixConservation (10s)
+✔ [3148/3164] Built OAI.Computability.BinPacking.Inventory.LocalCompletionCoverage (11s)
+✔ [3149/3164] Built OAI.Computability.BinPacking.Inventory.IntegralSpeciesCounts (36s)
+✔ [3150/3164] Built OAI.Computability.BinPacking.Inventory.InventoryCoverage (38s)
+✔ [3151/3164] Built OAI.Computability.BinPacking.Packing.ConstructLocalState (29s)
+✔ [3152/3164] Built OAI.Computability.BinPacking.Machines.PackingJobCoverage (34s)
+✔ [3153/3164] Built OAI.Computability.BinPacking.Packing.LocalTemplateBases (32s)
+✔ [3154/3164] Built OAI.Computability.BinPacking.Packing.PackingFeasibility (20s)
+✔ [3155/3164] Built OAI.Computability.BinPacking.Configurations.CoverageSoundness (3.6s)
+✔ [3156/3164] Built OAI.Computability.BinPacking.Inventory.EdgeLongConsumption (4.0s)
+✔ [3157/3164] Built OAI.Computability.BinPacking.Packing.ExtractedCover (5.4s)
+✔ [3158/3164] Built OAI.Computability.BinPacking.Configurations.K4Soundness (10s)
+✔ [3159/3164] Built OAI.Computability.BinPacking.Configurations.ReductionFractional (17s)
+✔ [3160/3164] Built OAI.Computability.BinPacking.Results.StructuralGap (4.3s)
+ℹ [3161/3164] Built PackingSource (3.6s)
+info: PackingSource.lean:201:0: 'PackingSource.exists_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PackingSource.lean:202:0: 'PackingSource.exists_indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3162/3164] Built ExactPacking (3.1s)
+info: ExactPacking.lean:63:0: 'ExactPacking.unbounded_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ExactPacking.lean:64:0: 'ExactPacking.refute_conjecture_9_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3163/3164] Built NormalizedPacking (4.0s)
+info: NormalizedPacking.lean:239:0: 'NormalizedPacking.unbounded_normalized_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3164 jobs).

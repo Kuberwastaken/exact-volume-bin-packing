@@ -1,0 +1,3 @@
+'ExactPacking.unbounded_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPacking.refute_conjecture_9_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NormalizedPacking.unbounded_normalized_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
