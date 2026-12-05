@@ -1,18 +1,18 @@
-<!doctype html><meta charset=utf-8><meta name="description" content="A Lean 4 disproof of Conjecture 9.1 of Yuan, Teng and Sun. Lean sources only."><meta property="og:type" content="website"><meta property="og:title" content="Exact-volume bin packing: Lean 4 sources"><meta property="og:description" content="A Lean 4 disproof of Conjecture 9.1 of Yuan, Teng and Sun. Lean sources only."><meta property="og:url" content="https://kuber.studio/exact-volume-bin-packing/"><meta property="og:image" content="https://kuber.studio/exact-volume-bin-packing/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Exact-volume bin packing, a Lean 4 disproof of Conjecture 9.1"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Exact-volume bin packing: Lean 4 sources"><meta name="twitter:description" content="A Lean 4 disproof of Conjecture 9.1 of Yuan, Teng and Sun. Lean sources only."><meta name="twitter:image" content="https://kuber.studio/exact-volume-bin-packing/og.png"><meta name=viewport content="width=device-width,initial-scale=1"><title>Exact-volume bin packing: Lean 4 sources</title><style>*{box-sizing:border-box}body{font:16px/1.6 -apple-system,"Helvetica Neue",Arial,sans-serif;color:#000;background:#fff;max-width:760px;margin:0 auto;padding:20px 20px 60px}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:16px;border-bottom:2px solid #000}
-.brand{font-weight:700;font-size:15px}
-nav{display:flex;align-items:center;gap:10px}
-nav a{color:#000;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-nav a.star{border:1.5px solid #000;border-radius:6px;padding:4px 10px;font-size:14px;font-weight:600}
-nav a.star:hover{background:#000;color:#fff}
-h1{font-size:clamp(30px,8vw,48px);line-height:1.05;letter-spacing:-1px;margin:32px 0 8px}
+<!doctype html><meta charset=utf-8><meta name="description" content="A Lean 4 disproof of Conjecture 9.1 of Yuan, Teng and Sun. Lean sources only."><meta property="og:type" content="website"><meta property="og:title" content="Exact-volume bin packing: Lean 4 sources"><meta property="og:description" content="A Lean 4 disproof of Conjecture 9.1 of Yuan, Teng and Sun. Lean sources only."><meta property="og:url" content="https://kuber.studio/exact-volume-bin-packing/"><meta property="og:image" content="https://kuber.studio/exact-volume-bin-packing/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Exact-volume bin packing, a Lean 4 disproof of Conjecture 9.1"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Exact-volume bin packing: Lean 4 sources"><meta name="twitter:description" content="A Lean 4 disproof of Conjecture 9.1 of Yuan, Teng and Sun. Lean sources only."><meta name="twitter:image" content="https://kuber.studio/exact-volume-bin-packing/og.png"><meta name=viewport content="width=device-width,initial-scale=1"><title>Exact-volume bin packing: Lean 4 sources</title><style>*{box-sizing:border-box}body{font:17px/1.6 Georgia,"Times New Roman",serif;color:#111;background:#fff;max-width:720px;margin:0 auto;padding:20px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:10px}
+.brand{font-weight:700;font-size:16px}
+nav{display:flex;align-items:center;gap:14px}
+nav a{display:inline-flex;align-items:center;gap:5px;text-decoration:none}
+nav a.star{font-size:16px}
+nav a:hover{text-decoration:underline}
+h1{font-size:clamp(28px,7vw,38px);line-height:1.15;margin:20px 0 6px}
 .sub{font-size:18px;margin:0 0 8px}
-h2{font-size:22px;margin:40px 0 8px;padding-top:16px;border-top:1px solid #000}
-h3{font-size:15px;margin:24px 0 6px;text-transform:uppercase;letter-spacing:.06em}
-a{color:#000;text-decoration:underline;text-underline-offset:2px}
-code{font:14px "SFMono-Regular",Menlo,Consolas,monospace;background:#f2f2f2;padding:1px 5px;border-radius:3px;word-break:break-word}
-ul{padding-left:20px}li{margin:3px 0;word-break:break-word;font-size:14px}
-.note{border-left:4px solid #000;padding:2px 0 2px 14px;margin:20px 0;font-size:15px}
+h2{font-size:22px;margin:32px 0 6px}
+h3{font-size:17px;margin:20px 0 6px}
+a{color:#0000ee;text-decoration:underline}a:visited{color:#551a8b}
+code{font:15px Menlo,Consolas,monospace;background:#f4f4f4;padding:1px 4px;word-break:break-word}
+ul{padding-left:22px}li{margin:3px 0;word-break:break-word;font-size:15px}
+.note{border-left:3px solid #ccc;padding:2px 0 2px 14px;margin:20px 0;font-size:16px}
 p{margin:10px 0}</style><header><span class=brand>exact-volume-bin-packing</span><nav><a href="https://github.com/Kuberwastaken/exact-volume-bin-packing" aria-label="GitHub repository" title="GitHub repository"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a><a class=star href="https://github.com/Kuberwastaken/exact-volume-bin-packing" aria-label="Star on GitHub"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .67.42l1.88 3.8 4.2.61a.75.75 0 0 1 .42 1.28l-3.04 2.96.72 4.18a.75.75 0 0 1-1.09.79L8 12.32l-3.76 1.97a.75.75 0 0 1-1.09-.79l.72-4.18L.83 6.36a.75.75 0 0 1 .42-1.28l4.2-.61L7.33.67A.75.75 0 0 1 8 .25z"/></svg>Star</a></nav></header>
 <h1>Exact-volume bin packing</h1>
 <p class=sub>A Lean 4 disproof of Conjecture 9.1 of Yuan, Teng and Sun.</p>
