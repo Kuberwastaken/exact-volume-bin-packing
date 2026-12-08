@@ -10,7 +10,7 @@ The figure shows the exact-volume padding gadget and the relation between matchi
 
 ## Authors' v2 and the volume-completion proof
 
-Yuan, Teng and Sun have since posted [v2 of their paper](https://hexagonmath.org/2610.00395v2) (Additive Rounding for LP-Tight Three-Item Bin Packing, 7 December 2026). Its Section 9 gives a volume-completion proof of this exact-volume unboundedness theorem and cites this repository's Zenodo release ([doi:10.5281/zenodo.24869188](https://doi.org/10.5281/zenodo.24869188)). Per the v2 author comments, this resolves the conjecture stated in v1. The Lean proof here is a separate, machine-checked argument for the same statement.
+Yuan, Teng and Sun have since posted [v2 of their paper](https://hexagonmath.org/2610.00395v2) ("Additive Rounding for LP-Tight Three-Item Bin Packing"). Its Section 9 gives a volume-completion proof of this exact-volume unboundedness theorem and cites this repository's Zenodo release ([doi:10.5281/zenodo.24869188](https://doi.org/10.5281/zenodo.24869188)). Per the v2 author comments, this resolves the conjecture stated in v1. The Lean proof here is a separate, machine-checked argument for the same statement.
 
 ## Start here
 
