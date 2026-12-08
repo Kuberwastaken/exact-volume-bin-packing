@@ -8,6 +8,10 @@ A Lean 4 proof disproving [Conjecture 9.1 of Yuan, Teng and Sun](https://hexagon
 
 The figure shows the exact-volume padding gadget and the relation between matching deficit and extra bins. It is not a small numerical witness. See [figure notes and render commands](figures/README.md) or download the [PNG](figures/exact-volume-gap.png). The proof starts with a five-item gap construction, fills its fractional rows using private tokens and ballast, then encodes the full rows by triples while preserving a gap. See the [mathematical proof](PROOF.md) for the construction and counting arguments.
 
+## Authors' v2 and the volume-completion proof
+
+Yuan, Teng and Sun have since posted [v2 of their paper](https://hexagonmath.org/2610.00395v2) (Additive Rounding for LP-Tight Three-Item Bin Packing, 7 December 2026). Its Section 9 gives a volume-completion proof of this exact-volume unboundedness theorem and cites this repository's Zenodo release ([doi:10.5281/zenodo.24869188](https://doi.org/10.5281/zenodo.24869188)). Per the v2 author comments, this resolves the conjecture stated in v1. The Lean proof here is a separate, machine-checked argument for the same statement.
+
 ## Start here
 
 | File | Purpose |
